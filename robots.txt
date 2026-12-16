@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /_producao/
+Disallow: /testes/
+
+Sitemap: https://rn-art.github.io/sitemap.xml

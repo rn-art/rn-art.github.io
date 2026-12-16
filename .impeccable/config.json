@@ -1,0 +1,485 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "buried-raster",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-11T19:57:43.382Z",
+        "reason": "Claude, verificado no navegador: são as prévias do índice, opacidade 0 por design até hover/foco; no celular aparecem sempre"
+      },
+      {
+        "rule": "buried-raster",
+        "value": "*",
+        "files": [
+          "trabalhos/accor-apenas-relaxe/index.html"
+        ],
+        "createdAt": "2026-12-11T19:57:43.400Z",
+        "reason": "Claude, verificado no navegador: são as prévias do índice, opacidade 0 por design até hover/foco; no celular aparecem sempre"
+      },
+      {
+        "rule": "buried-raster",
+        "value": "*",
+        "files": [
+          "trabalhos/accor-rugby/index.html"
+        ],
+        "createdAt": "2026-12-11T19:57:43.416Z",
+        "reason": "Claude, verificado no navegador: são as prévias do índice, opacidade 0 por design até hover/foco; no celular aparecem sempre"
+      },
+      {
+        "rule": "buried-raster",
+        "value": "*",
+        "files": [
+          "trabalhos/acucar-guarani/index.html"
+        ],
+        "createdAt": "2026-12-11T19:57:43.434Z",
+        "reason": "Claude, verificado no navegador: são as prévias do índice, opacidade 0 por design até hover/foco; no celular aparecem sempre"
+      },
+      {
+        "rule": "buried-raster",
+        "value": "*",
+        "files": [
+          "trabalhos/banco-daycoval/index.html"
+        ],
+        "createdAt": "2026-12-11T19:57:43.453Z",
+        "reason": "Claude, verificado no navegador: são as prévias do índice, opacidade 0 por design até hover/foco; no celular aparecem sempre"
+      },
+      {
+        "rule": "buried-raster",
+        "value": "*",
+        "files": [
+          "trabalhos/burguer-week/index.html"
+        ],
+        "createdAt": "2026-12-11T19:57:43.470Z",
+        "reason": "Claude, verificado no navegador: são as prévias do índice, opacidade 0 por design até hover/foco; no celular aparecem sempre"
+      },
+      {
+        "rule": "buried-raster",
+        "value": "*",
+        "files": [
+          "trabalhos/byjus/index.html"
+        ],
+        "createdAt": "2026-12-11T19:57:43.488Z",
+        "reason": "Claude, verificado no navegador: são as prévias do índice, opacidade 0 por design até hover/foco; no celular aparecem sempre"
+      },
+      {
+        "rule": "buried-raster",
+        "value": "*",
+        "files": [
+          "trabalhos/consorcio-vw/index.html"
+        ],
+        "createdAt": "2026-12-11T19:57:43.505Z",
+        "reason": "Claude, verificado no navegador: são as prévias do índice, opacidade 0 por design até hover/foco; no celular aparecem sempre"
+      },
+      {
+        "rule": "buried-raster",
+        "value": "*",
+        "files": [
+          "trabalhos/decathlon/index.html"
+        ],
+        "createdAt": "2026-12-11T19:57:43.523Z",
+        "reason": "Claude, verificado no navegador: são as prévias do índice, opacidade 0 por design até hover/foco; no celular aparecem sempre"
+      },
+      {
+        "rule": "buried-raster",
+        "value": "*",
+        "files": [
+          "trabalhos/deel/index.html"
+        ],
+        "createdAt": "2026-12-11T19:57:43.540Z",
+        "reason": "Claude, verificado no navegador: são as prévias do índice, opacidade 0 por design até hover/foco; no celular aparecem sempre"
+      },
+      {
+        "rule": "buried-raster",
+        "value": "*",
+        "files": [
+          "trabalhos/droga-raia/index.html"
+        ],
+        "createdAt": "2026-12-11T19:57:43.557Z",
+        "reason": "Claude, verificado no navegador: são as prévias do índice, opacidade 0 por design até hover/foco; no celular aparecem sempre"
+      },
+      {
+        "rule": "buried-raster",
+        "value": "*",
+        "files": [
+          "trabalhos/drogasil/index.html"
+        ],
+        "createdAt": "2026-12-11T19:57:43.574Z",
+        "reason": "Claude, verificado no navegador: são as prévias do índice, opacidade 0 por design até hover/foco; no celular aparecem sempre"
+      },
+      {
+        "rule": "buried-raster",
+        "value": "*",
+        "files": [
+          "trabalhos/ekko/index.html"
+        ],
+        "createdAt": "2026-12-11T19:57:43.592Z",
+        "reason": "Claude, verificado no navegador: são as prévias do índice, opacidade 0 por design até hover/foco; no celular aparecem sempre"
+      },
+      {
+        "rule": "buried-raster",
+        "value": "*",
+        "files": [
+          "trabalhos/embracao/index.html"
+        ],
+        "createdAt": "2026-12-11T19:57:43.610Z",
+        "reason": "Claude, verificado no navegador: são as prévias do índice, opacidade 0 por design até hover/foco; no celular aparecem sempre"
+      },
+      {
+        "rule": "buried-raster",
+        "value": "*",
+        "files": [
+          "trabalhos/embracon-melhor-lance/index.html"
+        ],
+        "createdAt": "2026-12-11T19:57:43.627Z",
+        "reason": "Claude, verificado no navegador: são as prévias do índice, opacidade 0 por design até hover/foco; no celular aparecem sempre"
+      },
+      {
+        "rule": "buried-raster",
+        "value": "*",
+        "files": [
+          "trabalhos/embracon-sonhar/index.html"
+        ],
+        "createdAt": "2026-12-11T19:57:43.645Z",
+        "reason": "Claude, verificado no navegador: são as prévias do índice, opacidade 0 por design até hover/foco; no celular aparecem sempre"
+      },
+      {
+        "rule": "buried-raster",
+        "value": "*",
+        "files": [
+          "trabalhos/epson-one-experience/index.html"
+        ],
+        "createdAt": "2026-12-11T19:57:43.663Z",
+        "reason": "Claude, verificado no navegador: são as prévias do índice, opacidade 0 por design até hover/foco; no celular aparecem sempre"
+      },
+      {
+        "rule": "buried-raster",
+        "value": "*",
+        "files": [
+          "trabalhos/giraffas/index.html"
+        ],
+        "createdAt": "2026-12-11T19:57:43.682Z",
+        "reason": "Claude, verificado no navegador: são as prévias do índice, opacidade 0 por design até hover/foco; no celular aparecem sempre"
+      },
+      {
+        "rule": "buried-raster",
+        "value": "*",
+        "files": [
+          "trabalhos/kiabi/index.html"
+        ],
+        "createdAt": "2026-12-11T19:57:43.699Z",
+        "reason": "Claude, verificado no navegador: são as prévias do índice, opacidade 0 por design até hover/foco; no celular aparecem sempre"
+      },
+      {
+        "rule": "buried-raster",
+        "value": "*",
+        "files": [
+          "trabalhos/marba/index.html"
+        ],
+        "createdAt": "2026-12-11T19:57:43.716Z",
+        "reason": "Claude, verificado no navegador: são as prévias do índice, opacidade 0 por design até hover/foco; no celular aparecem sempre"
+      },
+      {
+        "rule": "buried-raster",
+        "value": "*",
+        "files": [
+          "trabalhos/monopoly/index.html"
+        ],
+        "createdAt": "2026-12-11T19:57:43.735Z",
+        "reason": "Claude, verificado no navegador: são as prévias do índice, opacidade 0 por design até hover/foco; no celular aparecem sempre"
+      },
+      {
+        "rule": "buried-raster",
+        "value": "*",
+        "files": [
+          "trabalhos/qsaude/index.html"
+        ],
+        "createdAt": "2026-12-11T19:57:43.754Z",
+        "reason": "Claude, verificado no navegador: são as prévias do índice, opacidade 0 por design até hover/foco; no celular aparecem sempre"
+      },
+      {
+        "rule": "buried-raster",
+        "value": "*",
+        "files": [
+          "trabalhos/roku/index.html"
+        ],
+        "createdAt": "2026-12-11T19:57:43.773Z",
+        "reason": "Claude, verificado no navegador: são as prévias do índice, opacidade 0 por design até hover/foco; no celular aparecem sempre"
+      },
+      {
+        "rule": "buried-raster",
+        "value": "*",
+        "files": [
+          "trabalhos/sky-day/index.html"
+        ],
+        "createdAt": "2026-12-11T19:57:43.791Z",
+        "reason": "Claude, verificado no navegador: são as prévias do índice, opacidade 0 por design até hover/foco; no celular aparecem sempre"
+      },
+      {
+        "rule": "buried-raster",
+        "value": "*",
+        "files": [
+          "trabalhos/starbucks-dc/index.html"
+        ],
+        "createdAt": "2026-12-11T19:57:43.808Z",
+        "reason": "Claude, verificado no navegador: são as prévias do índice, opacidade 0 por design até hover/foco; no celular aparecem sempre"
+      },
+      {
+        "rule": "buried-raster",
+        "value": "*",
+        "files": [
+          "trabalhos/tele-sena/index.html"
+        ],
+        "createdAt": "2026-12-11T19:57:43.826Z",
+        "reason": "Claude, verificado no navegador: são as prévias do índice, opacidade 0 por design até hover/foco; no celular aparecem sempre"
+      },
+      {
+        "rule": "buried-raster",
+        "value": "*",
+        "files": [
+          "trabalhos/thinkseg-maio-amarelo/index.html"
+        ],
+        "createdAt": "2026-12-11T19:57:43.845Z",
+        "reason": "Claude, verificado no navegador: são as prévias do índice, opacidade 0 por design até hover/foco; no celular aparecem sempre"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "trabalhos/accor-apenas-relaxe/index.html"
+        ],
+        "createdAt": "2026-12-11T19:57:43.865Z",
+        "reason": "Claude, verificado no navegador: topo do case é mídia de ponta a ponta; o texto tem margem var(--m)"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "trabalhos/accor-rugby/index.html"
+        ],
+        "createdAt": "2026-12-11T19:57:43.884Z",
+        "reason": "Claude, verificado no navegador: topo do case é mídia de ponta a ponta; o texto tem margem var(--m)"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "trabalhos/acucar-guarani/index.html"
+        ],
+        "createdAt": "2026-12-11T19:57:43.902Z",
+        "reason": "Claude, verificado no navegador: topo do case é mídia de ponta a ponta; o texto tem margem var(--m)"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "trabalhos/banco-daycoval/index.html"
+        ],
+        "createdAt": "2026-12-11T19:57:43.921Z",
+        "reason": "Claude, verificado no navegador: topo do case é mídia de ponta a ponta; o texto tem margem var(--m)"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "trabalhos/burguer-week/index.html"
+        ],
+        "createdAt": "2026-12-11T19:57:43.939Z",
+        "reason": "Claude, verificado no navegador: topo do case é mídia de ponta a ponta; o texto tem margem var(--m)"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "trabalhos/byjus/index.html"
+        ],
+        "createdAt": "2026-12-11T19:57:43.958Z",
+        "reason": "Claude, verificado no navegador: topo do case é mídia de ponta a ponta; o texto tem margem var(--m)"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "trabalhos/consorcio-vw/index.html"
+        ],
+        "createdAt": "2026-12-11T19:57:43.976Z",
+        "reason": "Claude, verificado no navegador: topo do case é mídia de ponta a ponta; o texto tem margem var(--m)"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "trabalhos/decathlon/index.html"
+        ],
+        "createdAt": "2026-12-11T19:57:43.994Z",
+        "reason": "Claude, verificado no navegador: topo do case é mídia de ponta a ponta; o texto tem margem var(--m)"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "trabalhos/deel/index.html"
+        ],
+        "createdAt": "2026-12-11T19:57:44.012Z",
+        "reason": "Claude, verificado no navegador: topo do case é mídia de ponta a ponta; o texto tem margem var(--m)"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "trabalhos/droga-raia/index.html"
+        ],
+        "createdAt": "2026-12-11T19:57:44.030Z",
+        "reason": "Claude, verificado no navegador: topo do case é mídia de ponta a ponta; o texto tem margem var(--m)"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "trabalhos/drogasil/index.html"
+        ],
+        "createdAt": "2026-12-11T19:57:44.049Z",
+        "reason": "Claude, verificado no navegador: topo do case é mídia de ponta a ponta; o texto tem margem var(--m)"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "trabalhos/ekko/index.html"
+        ],
+        "createdAt": "2026-12-11T19:57:44.067Z",
+        "reason": "Claude, verificado no navegador: topo do case é mídia de ponta a ponta; o texto tem margem var(--m)"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "trabalhos/embracao/index.html"
+        ],
+        "createdAt": "2026-12-11T19:57:44.086Z",
+        "reason": "Claude, verificado no navegador: topo do case é mídia de ponta a ponta; o texto tem margem var(--m)"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "trabalhos/embracon-melhor-lance/index.html"
+        ],
+        "createdAt": "2026-12-11T19:57:44.103Z",
+        "reason": "Claude, verificado no navegador: topo do case é mídia de ponta a ponta; o texto tem margem var(--m)"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "trabalhos/embracon-sonhar/index.html"
+        ],
+        "createdAt": "2026-12-11T19:57:44.122Z",
+        "reason": "Claude, verificado no navegador: topo do case é mídia de ponta a ponta; o texto tem margem var(--m)"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "trabalhos/epson-one-experience/index.html"
+        ],
+        "createdAt": "2026-12-11T19:57:44.144Z",
+        "reason": "Claude, verificado no navegador: topo do case é mídia de ponta a ponta; o texto tem margem var(--m)"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "trabalhos/giraffas/index.html"
+        ],
+        "createdAt": "2026-12-11T19:57:44.163Z",
+        "reason": "Claude, verificado no navegador: topo do case é mídia de ponta a ponta; o texto tem margem var(--m)"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "trabalhos/kiabi/index.html"
+        ],
+        "createdAt": "2026-12-11T19:57:44.182Z",
+        "reason": "Claude, verificado no navegador: topo do case é mídia de ponta a ponta; o texto tem margem var(--m)"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "trabalhos/marba/index.html"
+        ],
+        "createdAt": "2026-12-11T19:57:44.200Z",
+        "reason": "Claude, verificado no navegador: topo do case é mídia de ponta a ponta; o texto tem margem var(--m)"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "trabalhos/monopoly/index.html"
+        ],
+        "createdAt": "2026-12-11T19:57:44.217Z",
+        "reason": "Claude, verificado no navegador: topo do case é mídia de ponta a ponta; o texto tem margem var(--m)"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "trabalhos/qsaude/index.html"
+        ],
+        "createdAt": "2026-12-11T19:57:44.235Z",
+        "reason": "Claude, verificado no navegador: topo do case é mídia de ponta a ponta; o texto tem margem var(--m)"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "trabalhos/roku/index.html"
+        ],
+        "createdAt": "2026-12-11T19:57:44.253Z",
+        "reason": "Claude, verificado no navegador: topo do case é mídia de ponta a ponta; o texto tem margem var(--m)"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "trabalhos/sky-day/index.html"
+        ],
+        "createdAt": "2026-12-11T19:57:44.272Z",
+        "reason": "Claude, verificado no navegador: topo do case é mídia de ponta a ponta; o texto tem margem var(--m)"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "trabalhos/starbucks-dc/index.html"
+        ],
+        "createdAt": "2026-12-11T19:57:44.291Z",
+        "reason": "Claude, verificado no navegador: topo do case é mídia de ponta a ponta; o texto tem margem var(--m)"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "trabalhos/tele-sena/index.html"
+        ],
+        "createdAt": "2026-12-11T19:57:44.308Z",
+        "reason": "Claude, verificado no navegador: topo do case é mídia de ponta a ponta; o texto tem margem var(--m)"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "trabalhos/thinkseg-maio-amarelo/index.html"
+        ],
+        "createdAt": "2026-12-11T19:57:44.326Z",
+        "reason": "Claude, verificado no navegador: topo do case é mídia de ponta a ponta; o texto tem margem var(--m)"
+      }
+    ]
+  }
+}
