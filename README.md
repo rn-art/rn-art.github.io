@@ -59,17 +59,17 @@ node testes/medidas.mjs                # LCP, CLS, peso e requisições em labor
 Cobrem Chromium. Safari e Firefox precisam de conferência manual.
 
 ## Publicar com segurança
-O trabalho fica na branch local `rn-art`. O `main` do repositório `rn-art/rn-art.github.io` (remoto `novo`) é o que está no ar.
+O trabalho fica na branch local `rn-art`. O `main` do repositório `rn-art/rn-art.github.io` (remoto `origin`) é o que está no ar.
 ```
 node testes/site.test.mjs       # tem de passar inteiro
-git push novo rn-art:main       # o GitHub Pages publica em 1 ou 2 minutos
+git push origin rn-art:main      # o GitHub Pages publica em 1 ou 2 minutos
 ```
 Não troque para as branches antigas (`main`, `redesign-premium-v2`) nesta pasta: na volta o Git apagaria do disco os arquivos que só elas guardam.
 Depois confira o site no ar: home, dois cases, o índice e um filme.
 
 ## Voltar atrás
 ```
-git revert <commit> && git push novo rn-art:main   # desfaz sem apagar histórico
+git revert <commit> && git push origin rn-art:main  # desfaz sem apagar histórico
 ```
 As versões de antes da mudança de endereço estão nas tags locais `publicado-2026-12-14` e `pre-redesign-v2` e na branch `redesign-premium-v2`.
 Nenhum arquivo original foi apagado: as peças continuam em `media/` e o acervo em `R portifa/`.
