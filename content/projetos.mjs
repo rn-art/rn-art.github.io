@@ -62,6 +62,7 @@ export const selecao = [
 
 // Índice: estes sobem para logo depois do case indicado. O resto segue a ordem de `destaques` e `arquivo`.
 // Seção "Feito com IA" da home: filmes cuja imagem foi criada com IA. Mídia em media/ia/ (id.mp4, id-poster.jpg, id-loop.mp4).
+export const iaDepoisDe = 'roku'  // projeto da seleção que vem logo antes da seção
 export const ia = [
   { id: 'embracon-cachorro', cliente: 'Consórcio Embracon', titulo: 'O cachorro e a chave',
     nota: 'Um cachorro leva ao dono a chave da casa alugada. O celular avisa que ele foi contemplado, a chave brilha e a casa em preto e branco ganha cor.' },

@@ -9,7 +9,8 @@ const toca = v => v.play().catch(() => {})  // autoplay negado pelo navegador n�
 // ---------- topo: some ao descer, volta ao subir; progresso de leitura; seção atual ----------
 {
   const topo = $('[data-topo]'), raiz = document.documentElement
-  const primeira = $('.abre, .case-topo'), secoes = $$('[data-nav]').map(a => [a, document.getElementById(a.dataset.nav)]).filter(x => x[1])
+  const primeira = $('.abre, .case-topo'), secoes = $$('[data-nav]').flatMap(a => $$(`#${a.dataset.nav}, [data-secao="${a.dataset.nav}"]`).map(s => [a, s]))
+    .sort(([, s], [, t]) => s.compareDocumentPosition(t) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1)  // na ordem da página: a seleção continua depois da seção de IA
   const fundos = $$('[data-faixa], [data-strip]')
   const cenas = $$('.cena').map(c => [c, c.firstElementChild])
   const entre = v => Math.min(1, Math.max(0, v)).toFixed(3)

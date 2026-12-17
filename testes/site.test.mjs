@@ -89,6 +89,9 @@ try {
   })
 
   console.log('Feito com IA')
+  await teste('a seção fica entre Roku e EQI', async () => {
+    igual(await pg.js(`[...document.querySelectorAll('.cena[id], .ia')].map(e => e.id).slice(1, 4).join()`), 'roku,ia,eqi', 'ordem')
+  })
   await teste('os três filmes rodam mudos na tela, têm a mesma altura, e o clique abre um por vez com som', async () => {
     await pg.js(`document.getElementById('ia').scrollIntoView({ behavior: 'instant' })`); await pg.espera(1800)
     const r = await pg.js(`[...document.querySelectorAll('.ia__filmes .filme')].map(f => [Math.round(f.querySelector('.filme__tela').offsetHeight), f.querySelector('video').muted && !f.querySelector('video').paused])`)
@@ -165,8 +168,10 @@ try {
     igual(await pg.js(`document.querySelector('[data-copia-txt]').textContent`), 'Copiado', 'rótulo do botão'); certo((await pg.js(`document.querySelector('[data-copia-status]').textContent`)).length > 0, 'sem aviso')
   })
   await teste('o menu marca a seção atual', async () => {
-    await pg.js(`document.querySelector('#sobre').scrollIntoView({ behavior: 'instant' })`); await pg.espera(300)
-    igual(await pg.js(`document.querySelector('.topo__nav [aria-current]')?.dataset.nav`), 'sobre', 'seção marcada')
+    for (const [id, nav] of [['roku', 'projetos'], ['ia', 'ia'], ['eqi', 'projetos'], ['indice', 'indice'], ['sobre', 'sobre']]) {
+      await pg.js(`document.getElementById('${id}').scrollIntoView({ behavior: 'instant' })`); await pg.espera(300)
+      igual(await pg.js(`document.querySelector('.topo__nav [aria-current]')?.dataset.nav`), nav, 'seção marcada em ' + id)
+    }
   })
   await teste('teclado: o primeiro Tab cai no atalho "Pular para o conteúdo" e depois percorre o menu', async () => {
     await pg.vai(U, { ocioso: 400 }); await pg.tecla('Tab')
@@ -279,7 +284,7 @@ try {
     const r = await pg.js(`(async () => {
       const cena = document.getElementById('roku'), art = cena.firstElementChild, y0 = cena.getBoundingClientRect().top + scrollY
       scrollTo({ top: y0 + 450, behavior: 'instant' }); await new Promise(r => setTimeout(r, 300))
-      const parado = Math.round(art.getBoundingClientRect().top), prox = Math.round(document.getElementById('eqi').firstElementChild.getBoundingClientRect().top), c = +art.style.getPropertyValue('--c')
+      const parado = Math.round(art.getBoundingClientRect().top), prox = Math.round(document.getElementById('ia').getBoundingClientRect().top), c = +art.style.getPropertyValue('--c')
       const tops = []
       const parou = async () => { let a = -1; while (a !== scrollY) { a = scrollY; await new Promise(r => setTimeout(r, 250)) } }  // a rolagem suave acabou
       for (const id of ['embracon-cafu', 'roku', 'giraffas']) { location.hash = id; await new Promise(r => setTimeout(r, 200)); await parou(); tops.push(Math.round(document.getElementById(id).firstElementChild.getBoundingClientRect().top)) }

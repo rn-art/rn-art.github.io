@@ -4,7 +4,7 @@
 import { writeFileSync, mkdirSync, existsSync, readFileSync, statSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
-import { pessoa as P, abertura, destaques, arquivo, selecao, sobem, ia, iaSerie } from './content/projetos.mjs'
+import { pessoa as P, abertura, destaques, arquivo, selecao, sobem, ia, iaDepoisDe, iaSerie } from './content/projetos.mjs'
 
 const SITE = (process.env.SITE_URL || '').replace(/\/$/, '')   // endereço público, para canonical, sitemap e imagens de compartilhamento
 const IDX = process.env.LOCAL ? 'index.html' : ''              // prévia por file:// precisa do arquivo explícito. Não publique essa versão.
@@ -233,8 +233,8 @@ function home() {
 </section></div>`
 
   const marcas = P.marcas.split(/, | e /), meio = Math.ceil(marcas.length / 2)
-  const selecaoHtml = `<section class="selecao" id="projetos" aria-label="Projetos selecionados">${sel.map(projeto).join('\n')}
-</section>`
+  const projetos = sel.map(projeto), corte = sel.findIndex(s => s.slug === iaDepoisDe) + 1
+  if (!corte) throw new Error(`iaDepoisDe aponta para um projeto fora da seleção: ${iaDepoisDe}`)
   const faixa = `<a class="faixa" href="#indice" data-faixa>
     ${[marcas.slice(0, meio), marcas.slice(meio)].map(l => `<span class="faixa__linha" aria-hidden="true">${l.map(x => `<span>${esc(x)}</span>`).join('<i>·</i>')}</span>`).join('')}
     <span class="faixa__pe"><span class="botao botao--cheio">Ver os ${todos.length} projetos${ico('baixo')}</span></span>
@@ -282,7 +282,9 @@ function home() {
   const html = head('', { titulo: `${P.nome} · ${P.funcao}`, desc: `${P.funcao}. ${P.linha} ${todos.length} projetos para marcas como Roku, Volkswagen, Giraffas, Embracon e Starbucks.`, img: ogHome, url: '',
     pre: `<link rel="preload" as="image" href="${A.poster}" media="(min-aspect-ratio: 16/25)" fetchpriority="high"><link rel="preload" as="image" href="${A.posterV}" media="(max-aspect-ratio: 16/25)" fetchpriority="high">\n`,
     dados: { '@type': 'ProfilePage', mainEntity: pessoaLd, hasPart: sel.map(s => ({ '@type': 'CreativeWork', name: `${s.c.cliente}: ${s.c.titulo}`, url: SITE ? `${SITE}/trabalhos/${s.c.slug}/` : undefined })) } }) +
-    `<body class="pg-casa" id="topo">${topo('', false)}<main id="conteudo">${hero}${selecaoHtml}${iaHtml}${faixa}${indice}${sobre}${contato('', false)}</main>${fim('')}`
+    `<body class="pg-casa" id="topo">${topo('', false)}<main id="conteudo">${hero}<section class="selecao" id="projetos" aria-label="Projetos selecionados">${projetos.slice(0, corte).join('\n')}
+</section>${iaHtml}<section class="selecao" data-secao="projetos" aria-label="Mais projetos selecionados">${projetos.slice(corte).join('\n')}
+</section>${faixa}${indice}${sobre}${contato('', false)}</main>${fim('')}`
   writeFileSync('index.html', html)
 }
 
