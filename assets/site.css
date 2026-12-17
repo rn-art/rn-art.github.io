@@ -416,6 +416,23 @@ h1 em, h2 em { font-style: normal; font-weight: 300; font-stretch: 125%; text-tr
 .filme__info p { margin: var(--s2) 0 0; font-size: 1.2rem; line-height: 1.45; color: #dedbd5; }
 .filmes > .filme--vertical { grid-column: auto; grid-template-columns: 1fr; justify-items: center; align-items: start; text-align: center; }
 @media (max-width: 860px) { .filme { grid-template-columns: 1fr; } }
+/* rádio: play e onda sonora. A linha laranja é o controle de posição (um input range por cima das barras) */
+.filme--audio { align-items: center; padding-block: var(--s6); }
+.som { --alto: clamp(6rem, 13vw, 11rem); display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s3) clamp(1rem, 2.4vw, 2rem); align-items: center; }
+.som__play { position: relative; width: 5rem; height: 5rem; display: grid; place-items: center; border-radius: 50%; background: var(--papel); color: var(--preto); font-size: 1.6rem; transition: transform var(--t-comp) var(--sai); }
+.som__play:hover { transform: scale(1.08); } .som__play:active { transform: scale(.95); transition-duration: .1s; }
+.som .ico--pausa, .som.toca .ico--play { display: none; } .som.toca .ico--pausa { display: block; }
+.som__onda { position: relative; height: var(--alto); }
+.som__barras { height: 100%; display: flex; align-items: center; gap: clamp(1px, .22vw, 4px); }
+.som__barras i { flex: 1; min-width: 0; height: calc(var(--v) * 68%); min-height: 3px; border-radius: 2px; background: #6b6b6b; transition: background-color var(--t-micro); }
+.som__barras i.foi { background: var(--papel); }
+.som input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; appearance: none; background: none; cursor: pointer; }
+.som input::-webkit-slider-runnable-track { height: var(--alto); } .som input::-moz-range-track { height: var(--alto); background: none; }
+.som input::-webkit-slider-thumb { appearance: none; width: 2px; height: var(--alto); background: var(--acento); }
+.som input::-moz-range-thumb { width: 2px; height: var(--alto); border: 0; border-radius: 0; background: var(--acento); }
+.som__tempo { grid-column: 2; display: flex; justify-content: space-between; margin: 0; color: var(--cinza); } .som__tempo span:first-child { color: var(--papel); }
+.som__erro { grid-column: 1 / -1; margin: 0; }
+@media (max-width: 560px) { .som__play { width: 3.75rem; height: 3.75rem; font-size: 1.3rem; } .som__barras i:nth-child(even) { display: none; } }
 .blocos { display: grid; gap: clamp(1rem, 2.5vw, 2rem); padding: var(--s4) var(--m) var(--s8); }
 .blocos figure { margin: 0; min-width: 0; }
 .blocos figcaption { margin-top: var(--s3); color: var(--cinza); font-size: .95rem; }
@@ -635,6 +652,9 @@ h1 em, h2 em { font-style: normal; font-weight: 300; font-stretch: 125%; text-tr
   .abre.viva:not(:has(.parado)) .abre__corte::before { animation: grava 1.8s ease-in-out infinite; }
   @keyframes onda { from { opacity: .7; } 70%, to { scale: 1.6; opacity: 0; } }
   .filme__play.viva .filme__icone::after { content: ""; position: absolute; inset: 0; border: 1.5px solid var(--papel); border-radius: 50%; animation: onda 2.8s var(--sai) infinite; }
+  .som.viva:not(.toca) .som__play::after { content: ""; position: absolute; inset: 0; border: 1.5px solid var(--papel); border-radius: 50%; animation: onda 2.8s var(--sai) infinite; }
+  /* a onda nasce da esquerda para a direita quando o bloco aparece */
+  .anima .som__barras i { transform: scaleY(0); transition: transform .9s var(--sai) calc(var(--k) * 9ms), background-color var(--t-micro); } .anima .visivel .som__barras i { transform: none; }
   @keyframes deriva { to { transform: translateX(-5%); } }
   .faixa.viva .faixa__linha { animation: deriva 18s ease-in-out infinite alternate; } .faixa.viva .faixa__linha + .faixa__linha { animation-direction: alternate-reverse; }
   .faixa.viva:hover .faixa__linha { animation-play-state: paused; }

@@ -100,7 +100,7 @@ const toca = v => v.play().catch(() => {})  // autoplay negado pelo navegador n�
 // ---------- sinais de vida: os movimentos contínuos só rodam com o bloco na tela ----------
 if (!reduz) {
   const viva = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('viva', e.isIntersecting)))
-  $$('.abre, .proj--cor, .proj--trio, .faixa, .filme__play').forEach(el => viva.observe(el))
+  $$('.abre, .proj--cor, .proj--trio, .faixa, .filme__play, .som').forEach(el => viva.observe(el))
 }
 
 // ---------- comparador ----------
@@ -164,7 +164,7 @@ document.addEventListener('input', e => { const c = e.target.closest?.('[data-co
 // ---------- filmes: carregam só no clique, um com som por vez, pausam fora da tela ----------
 {
   const filmes = new Set()
-  const foraDaTela = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) e.target.pause() }))
+  const foraDaTela = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) (e.target.matches('video') ? e.target : $('audio', e.target)).pause() }))
   document.addEventListener('click', e => {
     const b = e.target.closest?.('[data-play]')
     if (!b) return
@@ -179,6 +179,37 @@ document.addEventListener('input', e => { const c = e.target.closest?.('[data-co
     }, { once: true })
     filmes.add(v); foraDaTela.observe(v)
     b.hidden = true; tela.append(v); v.focus({ preventScroll: true }); toca(v)
+  })
+
+  // rádio: a onda é o volume real do arquivo; as barras já tocadas acendem e as que estão perto do ponto de leitura pulsam
+  const mmss = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`
+  $$('[data-som]').forEach(som => {
+    const a = $('audio', som), b = $('button', som), fio = $('input', som), barras = $$('i', som), tempo = $('.som__tempo span', som), total = +fio.max
+    const desenha = agora => {
+      const p = a.currentTime / total * barras.length
+      barras.forEach((i, k) => {
+        i.classList.toggle('foi', k + .5 <= p)
+        if (!reduz) i.style.scale = a.paused ? '' : `1 ${(1 + .1 * Math.sin(agora / 170 + k * .6) + .55 * Math.exp(-((k - p) ** 2) / 24) * (.5 + .5 * Math.sin(agora / 75 + k * 1.3))).toFixed(3)}`
+      })
+      fio.value = a.currentTime; tempo.textContent = mmss(a.currentTime)
+      fio.setAttribute('aria-valuetext', `${mmss(a.currentTime)} de ${mmss(total)}`)
+      if (!a.paused) requestAnimationFrame(desenha)
+    }
+    const estado = () => {
+      som.classList.toggle('toca', !a.paused)
+      b.setAttribute('aria-label', `${a.paused ? 'Ouvir' : 'Pausar'}: ${b.dataset.titulo}`)
+      requestAnimationFrame(desenha)
+    }
+    a.addEventListener('play', () => { filmes.forEach(o => o !== a && o.pause()); $('.som__erro', som)?.remove(); estado() })
+    a.addEventListener('pause', estado)
+    a.addEventListener('ended', () => { a.currentTime = 0; estado() })
+    a.addEventListener('error', () => {
+      a.pause(); estado()
+      if (!$('.som__erro', som)) som.insertAdjacentHTML('beforeend', `<p class="som__erro" role="alert">Não foi possível carregar este áudio. <a class="elo" href="${a.src}">Abrir o arquivo</a></p>`)
+    })
+    b.addEventListener('click', () => a.paused ? toca(a) : a.pause())
+    fio.addEventListener('input', () => { a.currentTime = fio.value; if (a.paused) desenha(0) })
+    filmes.add(a); foraDaTela.observe(som)
   })
 }
 
@@ -255,8 +286,8 @@ document.addEventListener('keydown', e => {
 
 // ---------- mouse: etiqueta que diz o que o clique faz, luz que segue o cursor, imagem que acompanha e letra que afina ----------
 if (!reduz && matchMedia('(hover: hover) and (pointer: fine)').matches) {
-  const alvos = [['.botao, .elo, button:not(.filme__play), input:not([type="range"]), .topo, .abre__corte, .luz', ''], ['[data-compara]', 'Arraste'], ['[data-proj]', 'Ver case'], ['.indice__itens a', 'Abrir'],
-    ['.filme__play', 'Assistir'], ['a.amplia', 'Ampliar'], ['.proximo', 'Próximo case'], ['.faixa', 'Ver índice']]
+  const alvos = [['.botao, .elo, button:not(.filme__play, .som__play), input:not([type="range"]), .topo, .abre__corte, .luz', ''], ['[data-compara]', 'Arraste'], ['[data-proj]', 'Ver case'], ['.indice__itens a', 'Abrir'],
+    ['.filme__play', 'Assistir'], ['.som:not(.toca) .som__play', 'Ouvir'], ['a.amplia', 'Ampliar'], ['.proximo', 'Próximo case'], ['.faixa', 'Ver índice']]
   const novo = classe => { const d = Object.assign(document.createElement('div'), { className: classe }); d.setAttribute('aria-hidden', 'true'); return d }
   const mira = document.body.appendChild(novo('mira')), txt = mira.appendChild(document.createElement('span')), facho = novo('facho')
   let x = 0, y = 0, tx = 0, ty = 0, rodando = false, dentro = false, palco = null, host = null, foco = null, titulo = null

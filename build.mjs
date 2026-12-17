@@ -32,6 +32,21 @@ function probe(path) {
   const o = JSON.parse(execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height:format=duration', '-of', 'json', path]))
   return (probeCache[path] = { w: o.streams[0].width, h: o.streams[0].height, d: Math.round(+o.format.duration) })
 }
+// áudio: duração e o desenho da onda (volume de cada fatia do arquivo, 0 a 1), medidos do próprio som; o expoente levanta a voz, mais baixa que a trilha
+function onda(path, n = 96) {
+  const chave = `${path}#${n}`
+  if (probeCache[chave]) return probeCache[chave]
+  const pcm = execFileSync('ffmpeg', ['-v', 'error', '-i', path, '-ac', '1', '-ar', '8000', '-f', 's16le', '-'], { maxBuffer: 64e6 })
+  const total = pcm.length >> 1, fatia = total / n
+  const vol = Array.from({ length: n }, (_, k) => {
+    const a = Math.floor(k * fatia), b = Math.floor((k + 1) * fatia)
+    let soma = 0
+    for (let j = a; j < b; j++) soma += pcm.readInt16LE(j * 2) ** 2
+    return Math.sqrt(soma / (b - a))
+  })
+  const teto = Math.max(...vol)
+  return (probeCache[chave] = { d: Math.round(total / 8000), vol: vol.map(v => +Math.max(.04, (v / teto) ** .6).toFixed(2)) })
+}
 const dur = s => `${Math.floor(s / 60)}:${pad(s % 60)}`
 const checa = p => { if (!existsSync(p)) console.warn('faltando', p); return p }
 const dim = p => { const d = probe(p); return d.w ? ` width="${d.w}" height="${d.h}"` : '' }
@@ -287,7 +302,22 @@ function bloco(b, c, k, cont) {
 
 function filmes(b, c) {
   if (!c.filmes?.length) return ''
-  return `<section class="filmes" aria-labelledby="filmes-t"><h2 class="rot" id="filmes-t">${c.filmes.length > 1 ? 'Filmes' : 'Filme'}</h2>${c.filmes.map(f => {
+  return `<section class="filmes" aria-labelledby="filmes-t"><h2 class="rot" id="filmes-t">${c.filmes.length > 1 ? 'Filmes' : 'Filme'}${c.filmes.some(f => f.audio) ? ' e rádio' : ''}</h2>${c.filmes.map(f => {
+    const info = d => `<div class="filme__info"><h3>${esc(f.titulo)} <span class="num">${dur(d)}</span></h3>${f.nota ? `<p>${esc(f.nota)}</p>` : ''}</div>`
+    if (f.audio) {
+      const src = checa(m(c, f.id + '.m4a')), o = onda(src)
+      return `<article class="filme filme--audio" data-ve>
+    <div class="som" data-som>
+      <button class="som__play" type="button" aria-label="Ouvir: ${esc(f.titulo)} (${dur(o.d)})" data-titulo="${esc(f.titulo)}">${ico('play')}${ico('pausa')}</button>
+      <div class="som__onda"><div class="som__barras" aria-hidden="true">${o.vol.map((v, k) => `<i style="--v:${v};--k:${k}"></i>`).join('')}</div>
+        <input type="range" min="0" max="${o.d}" step="0.1" value="0" aria-label="Posição no áudio" aria-valuetext="0:00 de ${dur(o.d)}"></div>
+      <p class="som__tempo num" aria-hidden="true"><span>0:00</span><span>${dur(o.d)}</span></p>
+      <audio preload="none" src="${b}${src}"></audio>
+      <noscript><a class="elo" href="${b}${src}">Abrir o áudio</a></noscript>
+    </div>
+    ${info(o.d)}
+  </article>`
+    }
     const src = m(c, f.id + '.mp4'), p = probe(checa(src)), poster = m(c, f.id + '-poster.jpg')
     const vert = p.h > p.w  // story/reels: mostra dentro do celular
     return `<article class="filme${vert ? ' filme--vertical' : ''}">${vert ? '<div class="celular"><div class="celular__tela">' : ''}
@@ -296,7 +326,7 @@ function filmes(b, c) {
         <img src="${b}${checa(poster)}"${dim(poster)} alt="" loading="lazy" decoding="async"><span class="filme__icone">${ico('play')}</span>
       </button>
     </div>${vert ? '</div></div>' : ''}
-    <div class="filme__info"><h3>${esc(f.titulo)} <span class="num">${dur(p.d)}</span></h3>${f.nota ? `<p>${esc(f.nota)}</p>` : ''}</div>
+    ${info(p.d)}
   </article>`
   }).join('')}</section>`
 }
