@@ -246,13 +246,13 @@ h1 em, h2 em { font-style: normal; font-weight: 300; font-stretch: 125%; text-tr
 .ia .filme h3 { margin-top: var(--s2); }
 .ia .filme__info p { max-width: 34rem; margin-top: var(--s2); font-size: 1rem; } .ia .filme__info .rot { margin: 0; font-size: .75rem; color: var(--cinza); }
 .ia .filme__icone { width: 3.5rem; height: 3.5rem; left: 2.75rem; top: calc(100% - 2.75rem); font-size: 1.2rem; }  /* no canto: no meio cobriria o rosto dos personagens */
-/* segundo bloco: fileiras de um 3:4 e três 9:16, na proporção das telas, então cada fileira tem uma altura só */
+/* segundo bloco: fileiras de um 3:4 e dois 9:16, na proporção das telas, então cada fileira tem uma altura só */
 .ia__sub { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--s2) var(--s5); margin: var(--s8) 0 var(--s6); padding-top: var(--s4); border-top: 1px solid var(--linha); }
 .ia__sub h3 { margin: 0; font-weight: 800; font-stretch: 75%; text-transform: uppercase; font-size: clamp(1.75rem, 3.4vw, 3rem); line-height: 1; } .ia__sub p { margin: 0; color: #dedbd5; }
-.ia__serie { display: grid; grid-template-columns: minmax(0, .75fr) repeat(3, minmax(0, .5625fr)); gap: var(--s7) var(--g); }
+.ia__serie { display: grid; grid-template-columns: minmax(0, .75fr) repeat(2, minmax(0, .5625fr)); gap: var(--s7) var(--g); }
 .ia__pe { margin: var(--s6) 0 0; }
 @media (max-width: 860px) { .ia__topo, .ia__filmes { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ia__topo { gap: var(--s4); } .ia__topo > :is(h2, p), .ia__filmes .filme:first-child { grid-column: 1 / -1; }
-  .ia__serie { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: dense; gap: var(--s6) var(--g); } .ia__serie .filme:nth-child(4n+1) { grid-column: 1 / -1; } }  /* dense: o quarto filme ganha par e não sobra buraco */
+  .ia__serie { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s6) var(--g); } .ia__serie .filme:nth-child(3n+1) { grid-column: 1 / -1; } }
 
 .indice { padding: var(--secao) var(--m); background: var(--preto); }
 .indice__topo { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--s2) var(--s5); padding-top: var(--s4); border-top: 1px solid var(--linha); }

@@ -98,13 +98,13 @@ try {
     igual(JSON.stringify(som), '[false,false,true]', 'quem toca com som')
     await pg.vai(U, { ocioso: 600 })
   })
-  await teste('série do Consórcio VW: fileiras de quatro com a mesma altura, e no celular sem buraco na grade', async () => {
+  await teste('série do Consórcio VW: fileiras de três com a mesma altura, e no celular sem buraco na grade', async () => {
     const mede = `[...document.querySelectorAll('.ia__serie .filme')].map(f => { const r = f.querySelector('.filme__tela').getBoundingClientRect(); return { x: Math.round(r.left), y: Math.round(r.top + scrollY), w: Math.round(r.width), h: Math.round(r.height) } })`
     const fileiras = l => Object.values(Object.groupBy(l, t => Math.round(t.y / 8)))
-    const d = await pg.js(mede); igual(d.length, 8, 'filmes'); igual(fileiras(d).map(f => f.length).join(), '4,4', 'fileiras no desktop')
+    const d = await pg.js(mede); igual(d.length, 6, 'filmes'); igual(fileiras(d).map(f => f.length).join(), '3,3', 'fileiras no desktop')
     for (const f of fileiras(d)) certo(Math.max(...f.map(t => t.h)) - Math.min(...f.map(t => t.h)) <= 3, 'alturas diferentes: ' + JSON.stringify(f))
     await pg.tamanho(390, 844); await pg.vai(U, { ocioso: 600 })
-    igual(fileiras(await pg.js(mede)).map(f => f.length).join(), '1,2,2,1,2', 'fileiras no celular')
+    igual(fileiras(await pg.js(mede)).map(f => f.length).join(), '1,2,1,2', 'fileiras no celular')
     await pg.tamanho(1440, 900); await pg.vai(U, { ocioso: 600 })
   })
   await teste('"Ver IA em outros projetos" abre o índice já filtrado', async () => {

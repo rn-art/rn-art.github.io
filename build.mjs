@@ -242,7 +242,7 @@ function home() {
 
   const filmeIa = cliente => (f, i) => {
     const src = f.film ?? `media/ia/${f.id}.mp4`, p = probe(checa(src)), c = f.cliente ?? cliente
-    return `<article class="filme" data-ve style="--k:${i % 4}">
+    return `<article class="filme" data-ve style="--k:${i % 3}">
     <div class="filme__tela" style="aspect-ratio:${p.w}/${p.h}"><button class="filme__play" type="button" data-play="${src}" data-titulo="${esc(f.titulo)}" aria-label="Assistir com som: ${esc(c)}, ${esc(f.titulo)} (${dur(p.d)})">${video('', `media/ia/${f.id}-loop.mp4`, '', `media/ia/${f.id}-poster.jpg`)}<span class="filme__icone">${ico('play')}</span></button></div>
     <div class="filme__info">${f.cliente ? `<p class="rot">${esc(f.cliente)}</p>` : ''}<h3>${esc(f.titulo)} <span class="num">${dur(p.d)}</span></h3><p>${esc(f.nota)}</p></div>
   </article>`

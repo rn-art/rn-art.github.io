@@ -68,16 +68,14 @@ export const ia = [
   { id: 'cvw-pug', cliente: 'Consórcio Volkswagen', titulo: 'Sem susto', nota: 'Um pug vampiro ao volante e um fantasma no retrovisor, para o Halloween.' },
   { id: 'audi-robo', cliente: 'Consórcio Audi', titulo: 'Prepare-se', nota: 'Um Audi cruza a cidade na chuva e se transforma em robô. Convite para as concessionárias.' },
 ]
-// Segundo bloco da seção. A cada quatro, o primeiro é 3:4 e os outros 9:16: as colunas do CSS dependem dessa ordem.
+// Segundo bloco da seção. A cada três, o primeiro é 3:4 e os outros 9:16: as colunas do CSS dependem dessa ordem.
 export const iaSerie = { titulo: 'Consórcio Volkswagen', nota: 'Posts em vídeo de 2026.', filmes: [
   { id: 'cvw-missao', titulo: 'Missão: contemplação', nota: 'Um carrossel de três telas com cara de videogame: a missão, o objetivo e a conquista.' },
   { id: 'cvw-licenca', titulo: 'Licença para conquistar', nota: 'O Nivus entra em cena como agente secreto, com 0 juros e 0 entrada.' },
   { id: 'cvw-50-anos', film: 'media/consorcio-vw/50-anos.mp4', titulo: '50 anos', nota: 'Do Fusca ao Tera, meio século de estrada no mesmo pôr do sol.' },
-  { id: 'cvw-origami', titulo: 'Carta de crédito', nota: 'Uma folha de papel se dobra em carro, picape e caminhão.' },
   { id: 'cvw-pais', titulo: 'Todo grande sonho começa pequeno', nota: 'Pai, filho e um carrinho vermelho, para o Dia dos Pais.' },
+  { id: 'cvw-origami', titulo: 'Carta de crédito', nota: 'Uma folha de papel se dobra em carro, picape e caminhão.' },
   { id: 'cvw-love', titulo: 'Love', nota: 'Na grade do caminhão, o emblema da Volkswagen vira a letra O.' },
-  { id: 'cvw-revista', titulo: 'Desde 1976', nota: 'Um anúncio antigo do consórcio, folheado até 2026.' },
-  { id: 'cvw-maos', titulo: 'Aperto de mão', nota: 'Em diferentes lugares, para diferentes planos. Dia do Profissional de Consórcio.' },
 ] }
 
 export const sobem = { depoisDe: 'starbucks-dc', slugs: ['embracon-sonhar', 'sata', 'jsl', 'marba', 'decathlon', 'embracon-cafu', 'embracon-melhor-lance', 'tele-sena-larissa', 'tele-sena-zeca', 'banco-daycoval'] }
