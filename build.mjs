@@ -4,7 +4,7 @@
 import { writeFileSync, mkdirSync, existsSync, readFileSync, statSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
-import { pessoa as P, abertura, destaques, arquivo, selecao, sobem, ia } from './content/projetos.mjs'
+import { pessoa as P, abertura, destaques, arquivo, selecao, sobem, ia, iaSerie } from './content/projetos.mjs'
 
 const SITE = (process.env.SITE_URL || '').replace(/\/$/, '')   // endereço público, para canonical, sitemap e imagens de compartilhamento
 const IDX = process.env.LOCAL ? 'index.html' : ''              // prévia por file:// precisa do arquivo explícito. Não publique essa versão.
@@ -240,15 +240,18 @@ function home() {
     <span class="faixa__pe"><span class="botao botao--cheio">Ver os ${todos.length} projetos${ico('baixo')}</span></span>
   </a>`
 
+  const filmeIa = cliente => (f, i) => {
+    const src = f.film ?? `media/ia/${f.id}.mp4`, p = probe(checa(src)), c = f.cliente ?? cliente
+    return `<article class="filme" data-ve style="--k:${i % 4}">
+    <div class="filme__tela" style="aspect-ratio:${p.w}/${p.h}"><button class="filme__play" type="button" data-play="${src}" data-titulo="${esc(f.titulo)}" aria-label="Assistir com som: ${esc(c)}, ${esc(f.titulo)} (${dur(p.d)})">${video('', `media/ia/${f.id}-loop.mp4`, '', `media/ia/${f.id}-poster.jpg`)}<span class="filme__icone">${ico('play')}</span></button></div>
+    <div class="filme__info">${f.cliente ? `<p class="rot">${esc(f.cliente)}</p>` : ''}<h3>${esc(f.titulo)} <span class="num">${dur(p.d)}</span></h3><p>${esc(f.nota)}</p></div>
+  </article>`
+  }
   const iaHtml = `<section class="ia" id="ia" aria-labelledby="ia-t">
   <div class="ia__topo" data-ve><h2 id="ia-t">${pal('Feito')} <em>${pal('com IA', 1)}</em></h2><p>Filmes para consórcio com imagem criada com inteligência artificial. Aperte o play para assistir com som.</p></div>
-  <div class="ia__filmes">${ia.map((f, i) => {
-    const src = `media/ia/${f.id}.mp4`, p = probe(checa(src))
-    return `<article class="filme" data-ve style="--k:${i}">
-    <div class="filme__tela" style="aspect-ratio:${p.w}/${p.h}"><button class="filme__play" type="button" data-play="${src}" data-titulo="${esc(f.titulo)}" aria-label="Assistir com som: ${esc(f.cliente)}, ${esc(f.titulo)} (${dur(p.d)})">${video('', `media/ia/${f.id}-loop.mp4`, '', `media/ia/${f.id}-poster.jpg`)}<span class="filme__icone">${ico('play')}</span></button></div>
-    <div class="filme__info"><p class="rot">${esc(f.cliente)}</p><h3>${esc(f.titulo)} <span class="num">${dur(p.d)}</span></h3><p>${esc(f.nota)}</p></div>
-  </article>`
-  }).join('')}</div>
+  <div class="ia__filmes">${ia.map(filmeIa()).join('')}</div>
+  <div class="ia__sub" data-ve><h3>${esc(iaSerie.titulo)}</h3><p>${esc(iaSerie.nota)}</p></div>
+  <div class="ia__serie">${iaSerie.filmes.map(filmeIa(iaSerie.titulo)).join('')}</div>
   <p class="ia__pe"><a class="elo" href="?f=ia#indice">Ver IA em outros projetos${ico('seta')}</a></p>
 </section>`
 

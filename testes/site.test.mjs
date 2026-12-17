@@ -91,12 +91,21 @@ try {
   console.log('Feito com IA')
   await teste('os três filmes rodam mudos na tela, têm a mesma altura, e o clique abre um por vez com som', async () => {
     await pg.js(`document.getElementById('ia').scrollIntoView({ behavior: 'instant' })`); await pg.espera(1800)
-    const r = await pg.js(`[...document.querySelectorAll('.ia .filme')].map(f => [Math.round(f.querySelector('.filme__tela').offsetHeight), f.querySelector('video').muted && !f.querySelector('video').paused])`)
+    const r = await pg.js(`[...document.querySelectorAll('.ia__filmes .filme')].map(f => [Math.round(f.querySelector('.filme__tela').offsetHeight), f.querySelector('video').muted && !f.querySelector('video').paused])`)
     igual(r.length, 3, 'filmes'); certo(r.every(x => x[1]), 'prévia parada: ' + JSON.stringify(r)); certo(Math.max(...r.map(x => x[0])) - Math.min(...r.map(x => x[0])) <= 2, 'alturas diferentes: ' + JSON.stringify(r))
-    for (const n of [1, 2, 3]) { await pg.clica(`.ia .filme:nth-child(${n}) [data-play]`); await pg.espera(900) }
-    const som = await pg.js(`[...document.querySelectorAll('.ia .filme__tela > video')].map(v => !v.paused && !v.muted)`)
+    for (const n of [1, 2, 3]) { await pg.clica(`.ia__filmes .filme:nth-child(${n}) [data-play]`); await pg.espera(900) }
+    const som = await pg.js(`[...document.querySelectorAll('.ia__filmes .filme__tela > video')].map(v => !v.paused && !v.muted)`)
     igual(JSON.stringify(som), '[false,false,true]', 'quem toca com som')
     await pg.vai(U, { ocioso: 600 })
+  })
+  await teste('série do Consórcio VW: fileiras de quatro com a mesma altura, e no celular sem buraco na grade', async () => {
+    const mede = `[...document.querySelectorAll('.ia__serie .filme')].map(f => { const r = f.querySelector('.filme__tela').getBoundingClientRect(); return { x: Math.round(r.left), y: Math.round(r.top + scrollY), w: Math.round(r.width), h: Math.round(r.height) } })`
+    const fileiras = l => Object.values(Object.groupBy(l, t => Math.round(t.y / 8)))
+    const d = await pg.js(mede); igual(d.length, 8, 'filmes'); igual(fileiras(d).map(f => f.length).join(), '4,4', 'fileiras no desktop')
+    for (const f of fileiras(d)) certo(Math.max(...f.map(t => t.h)) - Math.min(...f.map(t => t.h)) <= 3, 'alturas diferentes: ' + JSON.stringify(f))
+    await pg.tamanho(390, 844); await pg.vai(U, { ocioso: 600 })
+    igual(fileiras(await pg.js(mede)).map(f => f.length).join(), '1,2,2,1,2', 'fileiras no celular')
+    await pg.tamanho(1440, 900); await pg.vai(U, { ocioso: 600 })
   })
   await teste('"Ver IA em outros projetos" abre o índice já filtrado', async () => {
     await pg.vai(U + '?f=ia#indice', { ocioso: 600 }); certo(await visiveis() > 0 && await visiveis() < 46, 'filtro não aplicado')
