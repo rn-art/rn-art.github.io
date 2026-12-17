@@ -3229,15 +3229,25 @@
   "h": 900,
   "d": 0
  },
- "media/drogasil/mini.jpg": {
-  "w": 720,
-  "h": 406,
-  "d": 0
- },
  "media/acucar-guarani/livro-receitas.webp": {
   "w": 1920,
   "h": 1080,
   "d": null
+ },
+ "media/ia/embracon-cachorro.mp4": {
+  "w": 848,
+  "h": 480,
+  "d": 50
+ },
+ "media/ia/cvw-pug.mp4": {
+  "w": 480,
+  "h": 848,
+  "d": 21
+ },
+ "media/ia/audi-robo.mp4": {
+  "w": 480,
+  "h": 848,
+  "d": 32
  },
  "media/consorcio-vw/mini.jpg": {
   "w": 720,
@@ -3355,6 +3365,11 @@
   "d": 0
  },
  "media/embracon-querer-e-poder/mini.jpg": {
+  "w": 720,
+  "h": 406,
+  "d": 0
+ },
+ "media/drogasil/mini.jpg": {
   "w": 720,
   "h": 406,
   "d": 0

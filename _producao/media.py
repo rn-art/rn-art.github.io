@@ -29,6 +29,10 @@ def k(p):
     return dst
 
 # (case, id, fonte, crf)
+IAV = os.path.expanduser("~/Desktop/Manual Tridente/Musica Tridente/ASSETS_NA_BOCA_DO_BRASIL/05_VIDEOS_ORIGINAIS/")
+IA1 = os.path.expanduser("~/Desktop/VIDEO 1.mp4")
+IA2 = IAV + "CVW_DOGS/WhatsApp Video 2026-10-30 at 17.32.03.mp4"
+IA3 = IAV + "AUDI/WhatsApp Video 2026-12-11 at 09.52.04.mp4"
 FILMS = [
     ("embracon-melhor-lance", "oscar", a("embraocn/tridente_portfolio_oscar_melhor_lance.mp4"), 21),
     ("embracon-cafu", "cafu", a("embraocn/Consórcio Embracon.mp4"), 21),
@@ -77,10 +81,15 @@ FILMS = [
     ("super-geeks", "level-up", k("media15-127.mp4"), 24),
     ("tele-sena", "natal", k("media8-51.mp4"), 24),
     ("jsl", "filme", os.path.expanduser("~/Desktop/LOGISTICAMENTE FALANDO V4_NOVA TRILHA.mov"), 28, 13),  # fora do acervo: entregue pelo Renan em 2026-12-15
+    # seção "Feito com IA": indicados pelo Renan em 2026-12-17; só existem em 480p (cópias de WhatsApp)
+    ("ia", "embracon-cachorro", IA1, 20, 45.6),
+    ("ia", "cvw-pug", IA2, 20, 7.5),
+    ("ia", "audi-robo", IA3, 20, 21.5),
 ]
 
 # (case, id, fonte, início, duração) -> loop mudo para home/case
 LOOPS = [
+    ("ia", "embracon-cachorro-loop", IA1, 44.2, 5.2), ("ia", "cvw-pug-loop", IA2, 6.2, 5.6), ("ia", "audi-robo-loop", IA3, 15.0, 8.6),
     ("embracon-melhor-lance", "loop", a("embraocn/tridente_portfolio_oscar_melhor_lance.mp4"), 8.6, 6.2),
     ("embracon-cafu", "loop", a("embraocn/Consórcio Embracon.mp4"), 0.3, 6.0),
     ("accor-rugby", "loop", k("media2-17.mp4"), 0.0, 5.6),

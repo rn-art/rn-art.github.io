@@ -4,7 +4,7 @@
 import { writeFileSync, mkdirSync, existsSync, readFileSync, statSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
-import { pessoa as P, abertura, destaques, arquivo, selecao, sobem } from './content/projetos.mjs'
+import { pessoa as P, abertura, destaques, arquivo, selecao, sobem, ia } from './content/projetos.mjs'
 
 const SITE = (process.env.SITE_URL || '').replace(/\/$/, '')   // endereço público, para canonical, sitemap e imagens de compartilhamento
 const IDX = process.env.LOCAL ? 'index.html' : ''              // prévia por file:// precisa do arquivo explícito. Não publique essa versão.
@@ -82,6 +82,7 @@ const CATS = [
   ['digital', 'Social e digital', /social|digital|motion/i],
   ['personagem', 'Personagens', /personagem|animação/i],
   ['live', 'Live marketing', /live|evento|ação de rua|shopping/i],
+  ['ia', 'IA', /\bIA\b/],
 ].map(([k, n, re]) => [k, n, re, todos.filter(c => re.test(c.formato)).length]).filter(x => x[3])
 const tags = c => CATS.filter(([, , re]) => re.test(c.formato)).map(([k]) => k).join(' ')
 const semAcento = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
@@ -119,6 +120,7 @@ const topo = (b, noCase, semContato) => `<a class="pula" href="#conteudo">Pular 
   <a class="topo__marca" href="${casa(b)}" aria-label="${esc(P.nome)}, início">${LOGO}<span>${esc(P.nome)}</span></a>
   <nav class="topo__nav" aria-label="Principal">
     <a href="${noCase ? casa(b) : ''}#projetos" data-nav="projetos">Projetos</a>
+    <a href="${noCase ? casa(b) : ''}#ia" data-nav="ia" aria-label="Feito com IA">IA</a>
     <a href="${noCase ? casa(b) : ''}#indice" data-nav="indice">Índice</a>
     <a href="${noCase ? casa(b) : ''}#sobre" data-nav="sobre">Sobre</a>
     <a href="${semContato ? casa(b) : ''}#contato" data-nav="contato">Contato</a>
@@ -217,10 +219,22 @@ function home() {
 
   const marcas = P.marcas.split(/, | e /), meio = Math.ceil(marcas.length / 2)
   const selecaoHtml = `<section class="selecao" id="projetos" aria-label="Projetos selecionados">${sel.map(projeto).join('\n')}
-  <a class="faixa" href="#indice" data-faixa>
+</section>`
+  const faixa = `<a class="faixa" href="#indice" data-faixa>
     ${[marcas.slice(0, meio), marcas.slice(meio)].map(l => `<span class="faixa__linha" aria-hidden="true">${l.map(x => `<span>${esc(x)}</span>`).join('<i>·</i>')}</span>`).join('')}
     <span class="faixa__pe"><span class="botao botao--cheio">Ver os ${todos.length} projetos${ico('baixo')}</span></span>
-  </a>
+  </a>`
+
+  const iaHtml = `<section class="ia" id="ia" aria-labelledby="ia-t">
+  <div class="ia__topo" data-ve><h2 id="ia-t">${pal('Feito')} <em>${pal('com IA', 1)}</em></h2><p>Filmes para consórcio com imagem criada com inteligência artificial. Aperte o play para assistir com som.</p></div>
+  <div class="ia__filmes">${ia.map((f, i) => {
+    const src = `media/ia/${f.id}.mp4`, p = probe(checa(src))
+    return `<article class="filme" data-ve style="--k:${i}">
+    <div class="filme__tela" style="aspect-ratio:${p.w}/${p.h}"><button class="filme__play" type="button" data-play="${src}" data-titulo="${esc(f.titulo)}" aria-label="Assistir com som: ${esc(f.cliente)}, ${esc(f.titulo)} (${dur(p.d)})">${video('', `media/ia/${f.id}-loop.mp4`, '', `media/ia/${f.id}-poster.jpg`)}<span class="filme__icone">${ico('play')}</span></button></div>
+    <div class="filme__info"><p class="rot">${esc(f.cliente)}</p><h3>${esc(f.titulo)} <span class="num">${dur(p.d)}</span></h3><p>${esc(f.nota)}</p></div>
+  </article>`
+  }).join('')}</div>
+  <p class="ia__pe"><a class="elo" href="?f=ia#indice">Ver IA em outros projetos${ico('seta')}</a></p>
 </section>`
 
   const indice = `<section class="indice" id="indice" aria-labelledby="indice-t">
@@ -250,7 +264,7 @@ function home() {
   const html = head('', { titulo: `${P.nome} · ${P.funcao}`, desc: `${P.funcao}. ${P.linha} ${todos.length} projetos para marcas como Roku, Volkswagen, Giraffas, Embracon e Starbucks.`, img: ogHome, url: '',
     pre: `<link rel="preload" as="image" href="${A.poster}" media="(min-aspect-ratio: 16/25)" fetchpriority="high"><link rel="preload" as="image" href="${A.posterV}" media="(max-aspect-ratio: 16/25)" fetchpriority="high">\n`,
     dados: { '@type': 'ProfilePage', mainEntity: pessoaLd, hasPart: sel.map(s => ({ '@type': 'CreativeWork', name: `${s.c.cliente}: ${s.c.titulo}`, url: SITE ? `${SITE}/trabalhos/${s.c.slug}/` : undefined })) } }) +
-    `<body class="pg-casa" id="topo">${topo('', false)}<main id="conteudo">${hero}${selecaoHtml}${indice}${sobre}${contato('', false)}</main>${fim('')}`
+    `<body class="pg-casa" id="topo">${topo('', false)}<main id="conteudo">${hero}${selecaoHtml}${iaHtml}${faixa}${indice}${sobre}${contato('', false)}</main>${fim('')}`
   writeFileSync('index.html', html)
 }
 

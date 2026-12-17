@@ -88,6 +88,21 @@ try {
     await pg.vai(U, { ocioso: 600 })
   })
 
+  console.log('Feito com IA')
+  await teste('os três filmes rodam mudos na tela, têm a mesma altura, e o clique abre um por vez com som', async () => {
+    await pg.js(`document.getElementById('ia').scrollIntoView({ behavior: 'instant' })`); await pg.espera(1800)
+    const r = await pg.js(`[...document.querySelectorAll('.ia .filme')].map(f => [Math.round(f.querySelector('.filme__tela').offsetHeight), f.querySelector('video').muted && !f.querySelector('video').paused])`)
+    igual(r.length, 3, 'filmes'); certo(r.every(x => x[1]), 'prévia parada: ' + JSON.stringify(r)); certo(Math.max(...r.map(x => x[0])) - Math.min(...r.map(x => x[0])) <= 2, 'alturas diferentes: ' + JSON.stringify(r))
+    for (const n of [1, 2, 3]) { await pg.clica(`.ia .filme:nth-child(${n}) [data-play]`); await pg.espera(900) }
+    const som = await pg.js(`[...document.querySelectorAll('.ia .filme__tela > video')].map(v => !v.paused && !v.muted)`)
+    igual(JSON.stringify(som), '[false,false,true]', 'quem toca com som')
+    await pg.vai(U, { ocioso: 600 })
+  })
+  await teste('"Ver IA em outros projetos" abre o índice já filtrado', async () => {
+    await pg.vai(U + '?f=ia#indice', { ocioso: 600 }); certo(await visiveis() > 0 && await visiveis() < 46, 'filtro não aplicado')
+    igual(await pg.js(`document.querySelector('[data-f="ia"]').getAttribute('aria-pressed')`), 'true', 'filtro IA'); await pg.vai(U, { ocioso: 600 })
+  })
+
   console.log('Índice')
   await teste('lista os 46 projetos e cada filtro mostra a quantidade que anuncia', async () => {
     igual(await visiveis(), 46, 'itens'); igual(await conta(), 46, 'contador')
@@ -147,8 +162,8 @@ try {
   await teste('teclado: o primeiro Tab cai no atalho "Pular para o conteúdo" e depois percorre o menu', async () => {
     await pg.vai(U, { ocioso: 400 }); await pg.tecla('Tab')
     igual(await pg.js(`document.activeElement.className`), 'pula', 'primeiro foco')
-    const ordem = []; for (let i = 0; i < 5; i++) { await pg.tecla('Tab'); ordem.push(await pg.js(`document.activeElement.textContent.trim()`)) }
-    igual(ordem.join(), 'Renan Nunes,Projetos,Índice,Sobre,Contato', 'ordem do foco')
+    const ordem = []; for (let i = 0; i < 6; i++) { await pg.tecla('Tab'); ordem.push(await pg.js(`document.activeElement.textContent.trim()`)) }
+    igual(ordem.join(), 'Renan Nunes,Projetos,IA,Índice,Sobre,Contato', 'ordem do foco')
   })
 
   console.log('Páginas de case')
@@ -216,9 +231,11 @@ try {
     certo(!ruins.length, ruins.slice(0, 4).join(' | '))
   })
   await pg.tamanho(390, 844); await pg.vai(U, { ocioso: 800 })
-  await teste('menu no celular: os quatro links visíveis, dentro da tela, sem depender de hover', async () => {
+  await teste('menu no celular: os cinco links visíveis, dentro da tela mesmo em 320 px, sem depender de hover', async () => {
     const r = await pg.js(`[...document.querySelectorAll('.topo__nav a')].map(a => { const r = a.getBoundingClientRect(); return [Math.round(r.left), Math.round(r.right), Math.round(r.height)] })`)
-    igual(r.length, 4, 'links'); certo(r.every(([e, d, h]) => e >= 0 && d <= 390 && h >= 44), 'link fora da tela ou baixo demais: ' + JSON.stringify(r))
+    igual(r.length, 5, 'links'); certo(r.every(([e, d, h]) => e >= 0 && d <= 390 && h >= 44), 'link fora da tela ou baixo demais: ' + JSON.stringify(r))
+    await pg.tamanho(320, 640); const fim = await pg.js(`document.querySelector('.topo__nav a:last-child').getBoundingClientRect().right`); await pg.tamanho(390, 844)
+    certo(fim <= 320, `em 320 px o menu vai até ${fim}`)
   })
   await teste('áreas de toque com pelo menos 44×44 px', async () => {
     const pequenos = await pg.js(`[...document.querySelectorAll('button:not([hidden]), .botao, .topo a, .contato a, .elo')].filter(e => e.offsetParent && !e.closest('[hidden]')).map(e => { const r = e.getBoundingClientRect(); return [e.className || e.tagName, Math.round(r.width), Math.round(r.height)] }).filter(([, w, h]) => w < 44 || h < 44)`)

@@ -39,7 +39,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .logo { width: 1.6rem; height: 1.6rem; flex: none; }
 
 /* vozes tipográficas */
-.titulo, .abre h1, .proj h2, .indice h2, .sobre__lema, .contato h2, .case-topo h1, .proximo strong {
+.titulo, .abre h1, .proj h2, .indice h2, .ia h2, .sobre__lema, .contato h2, .case-topo h1, .proximo strong {
   margin: 0; font-weight: 850; font-stretch: 62%; text-transform: uppercase; line-height: .88; letter-spacing: -.012em; }
 h1 em, h2 em { font-style: normal; font-weight: 300; font-stretch: 125%; text-transform: none; letter-spacing: -.04em; }  /* a segunda voz: a mesma família, no outro extremo */
 .rot { margin: 0; font: 600 .75rem/1.3 var(--display); font-stretch: 100%; letter-spacing: .09em; text-transform: uppercase; color: var(--cinza); }
@@ -72,11 +72,13 @@ h1 em, h2 em { font-style: normal; font-weight: 300; font-stretch: 125%; text-tr
 .topo:focus-within { transform: none; }  /* quem navega por teclado nunca perde o menu */
 .topo__marca { display: inline-flex; align-items: center; gap: .6rem; min-height: 44px; min-width: 44px; text-decoration: none; font-weight: 750; font-stretch: 75%; text-transform: uppercase; letter-spacing: .03em; font-size: .95rem; }
 .topo__nav { display: flex; gap: clamp(0rem, 1.2vw, 1.25rem); }
-.topo__nav a { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 .55rem; text-decoration: none; font-size: .92rem; font-weight: 500; }
+.topo__nav a { position: relative; display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 .55rem; text-decoration: none; font-size: .92rem; font-weight: 500; }
 .topo__nav a::after { content: ""; position: absolute; left: .55rem; right: .55rem; bottom: .5rem; height: 2px; background: var(--acento); transform: scaleX(0); transform-origin: right; transition: transform var(--t-comp) var(--sai); }
 .topo__nav a:hover::after, .topo__nav a[aria-current]::after { transform: scaleX(1); transform-origin: left; }
 .topo__progresso { position: absolute; left: 0; bottom: 0; width: 100%; height: 2px; background: var(--acento); transform: scaleX(var(--lido, 0)); transform-origin: left; }
 @media (max-width: 560px) { .topo__marca span { display: none; } .topo__nav a { padding: 0 .5rem; font-size: .88rem; } }
+@media (max-width: 400px) { .topo__nav a { padding: 0 .3rem; font-size: .82rem; } }
+@media (max-width: 340px) { .topo__nav a { min-width: 38px; padding: 0 .12rem; font-size: .78rem; } }
 
 /* ---------- abertura ---------- */
 .abre { position: relative; height: 100svh; min-height: 32rem; overflow: hidden; background: var(--preto); color: #fff; display: grid; align-items: end; }
@@ -203,7 +205,7 @@ h1 em, h2 em { font-style: normal; font-weight: 300; font-stretch: 125%; text-tr
 .compara:has(input:focus-visible) { outline: 2px solid var(--acento); outline-offset: 3px; }
 
 /* as seções já reservam o espaço do topo fixo: o salto por âncora encosta no começo delas */
-.selecao, .cena, .indice, .sobre, .contato { scroll-margin-top: calc(-1 * var(--topo)); }
+.selecao, .cena, .ia, .indice, .sobre, .contato { scroll-margin-top: calc(-1 * var(--topo)); }
 /* faixa de marcas: fecha a seleção e leva ao índice. Só anda com a rolagem (nada se move sozinho). */
 .faixa { display: block; overflow: clip; padding: clamp(2.5rem, 8vh, 5rem) 0 clamp(2rem, 6vh, 4rem); background: var(--preto); color: var(--papel); text-decoration: none; }
 .faixa__linha { display: flex; align-items: baseline; gap: .32em; width: max-content; white-space: nowrap; font-weight: 850; font-stretch: 62%; text-transform: uppercase; font-size: clamp(2.75rem, 8.4vw, 7.5rem); line-height: 1; letter-spacing: -.012em; translate: calc(var(--p, .5) * -24%) 0; }
@@ -233,6 +235,20 @@ h1 em, h2 em { font-style: normal; font-weight: 300; font-stretch: 125%; text-tr
 }
 
 /* ---------- índice: todos os projetos ---------- */
+/* feito com IA: a proporção das colunas é a dos filmes (848×480 e 480×848), então os três têm a mesma altura */
+.ia { padding: var(--secao) var(--m); background: var(--preto); }
+.ia h2 { font-size: clamp(3rem, 9vw, 7.5rem); }
+.ia__topo, .ia__filmes { display: grid; grid-template-columns: minmax(0, 1.7667fr) minmax(0, .566fr) minmax(0, .566fr); gap: var(--s6) var(--g); }
+.ia__topo { align-items: end; margin-bottom: var(--s7); }
+.ia__topo p { grid-column: 2 / -1; max-width: 25rem; text-wrap: balance; margin: 0; color: #dedbd5; }
+.ia .filme { grid-template-columns: minmax(0, 1fr); align-content: start; align-items: start; gap: var(--s4); }
+.ia .filme__tela { max-height: none; }
+.ia .filme h3 { margin-top: var(--s2); }
+.ia .filme__info p { max-width: 34rem; margin-top: var(--s2); font-size: 1rem; } .ia .filme__info .rot { margin: 0; font-size: .75rem; color: var(--cinza); }
+.ia .filme__icone { width: 3.5rem; height: 3.5rem; left: 2.75rem; top: calc(100% - 2.75rem); font-size: 1.2rem; }  /* no canto: no meio cobriria o rosto dos personagens */
+.ia__pe { margin: var(--s6) 0 0; }
+@media (max-width: 860px) { .ia__topo, .ia__filmes { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ia__topo { gap: var(--s4); } .ia__topo > :is(h2, p), .ia .filme:first-child { grid-column: 1 / -1; } }
+
 .indice { padding: var(--secao) var(--m); background: var(--preto); }
 .indice__topo { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--s2) var(--s5); padding-top: var(--s4); border-top: 1px solid var(--linha); }
 .indice h2 { font-size: clamp(3rem, 9vw, 7.5rem); }
@@ -245,7 +261,7 @@ h1 em, h2 em { font-style: normal; font-weight: 300; font-stretch: 125%; text-tr
 .busca input::placeholder { color: var(--cinza); opacity: 1; }
 .busca input::-webkit-search-cancel-button { filter: invert(1); cursor: pointer; }
 .filtros { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
-.filtro { position: relative; display: inline-flex; align-items: baseline; gap: .4rem; min-height: 44px; padding-top: .7rem; color: var(--cinza); font-size: .95rem; font-weight: 500; white-space: nowrap; transition: color var(--t-micro); }
+.filtro { position: relative; display: inline-flex; align-items: baseline; gap: .4rem; min-height: 44px; min-width: 44px; justify-content: center; padding-top: .7rem; color: var(--cinza); font-size: .95rem; font-weight: 500; white-space: nowrap; transition: color var(--t-micro); }
 .filtro .num { font-size: .72rem; }
 .filtro::after { content: ""; position: absolute; left: 0; right: 0; bottom: .45rem; height: 2px; background: var(--acento); transform: scaleX(0); transform-origin: left; transition: transform var(--t-comp) var(--sai); }
 .filtro:hover, .filtro[aria-pressed="true"] { color: var(--papel); }
@@ -385,10 +401,10 @@ h1 em, h2 em { font-style: normal; font-weight: 300; font-stretch: 125%; text-tr
 .filmes > h2 { padding-top: var(--s4); border-top: 1px solid var(--linha); }
 .filme { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(14rem, 1fr); gap: var(--s5) var(--s6); align-items: end; }
 .filme__tela { position: relative; background: #000; max-height: 82svh; margin-inline: auto; width: 100%; }
-.filme__tela video, .filme__play, .filme__play img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.filme__tela video, .filme__play, .filme__play :is(img, video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 .filme__play { overflow: hidden; }
-.filme__play img { object-fit: cover; transition: scale var(--t-cine) var(--sai), translate var(--t-cine) var(--sai), filter var(--t-comp); }
-.filme__play:hover img { scale: 1.045; translate: calc(var(--mx, 0) * -1.4%) calc(var(--my, 0) * -1.4%); filter: brightness(.85); }
+.filme__play :is(img, video) { object-fit: cover; transition: scale var(--t-cine) var(--sai), translate var(--t-cine) var(--sai), filter var(--t-comp); }
+.filme__play:hover :is(img, video) { scale: 1.045; translate: calc(var(--mx, 0) * -1.4%) calc(var(--my, 0) * -1.4%); filter: brightness(.85); }
 .filme__icone { position: absolute; left: 50%; top: 50%; width: 5rem; height: 5rem; transform: translate(-50%, -50%); display: grid; place-items: center; border-radius: 50%; background: var(--papel); color: var(--preto); font-size: 1.6rem; box-shadow: 0 .5rem 2rem rgba(0,0,0,.45); transition: transform var(--t-comp) var(--sai); }
 .filme__play:hover .filme__icone, .filme__play:focus-visible .filme__icone { transform: translate(-50%, -50%) scale(1.08); }
 .filme__play:active .filme__icone { transform: translate(-50%, -50%) scale(.95); transition-duration: .1s; }
@@ -514,6 +530,10 @@ h1 em, h2 em { font-style: normal; font-weight: 300; font-stretch: 125%; text-tr
   /* índice: as miniaturas chegam em cascata; a imagem cresce de dentro da moldura */
   .anima .indice__itens[data-ve] li { opacity: 0; transform: translateY(2rem); transition: opacity .7s var(--sai) calc(var(--k, 0) * 45ms), transform .9s var(--sai) calc(var(--k, 0) * 45ms); }
   .anima .indice__itens.visivel li { opacity: 1; transform: none; }
+  /* feito com IA: os três filmes abrem em sequência */
+  .anima .ia .filme__tela { clip-path: inset(0 0 100% 0); transition: clip-path 1.2s var(--sai) calc(var(--k) * 140ms); }
+  .anima .ia .filme__info { opacity: 0; transform: translateY(1.25rem); transition: opacity .7s var(--sai) calc(var(--k) * 140ms + .3s), transform .9s var(--sai) calc(var(--k) * 140ms + .3s); }
+  .anima .ia .filme.visivel .filme__tela { clip-path: inset(0); } .anima .ia .filme.visivel .filme__info { opacity: 1; transform: none; }
   /* sobre e contato */
   .anima .sobre__foto[data-ve] { clip-path: inset(0 0 100% 0); transition: clip-path 1.2s var(--sai); }
   .anima .sobre__foto[data-ve] img { transform: scale(1.18); transition: transform 1.6s var(--sai), scale var(--t-cine) var(--sai), translate var(--t-cine) var(--sai); }
@@ -545,7 +565,7 @@ h1 em, h2 em { font-style: normal; font-weight: 300; font-stretch: 125%; text-tr
   .anima .cena::after { content: ""; display: block; height: 100svh; }  /* o trecho em que o bloco fica parado esperando o próximo cobrir */
   .anima .cena > * { position: sticky; top: min(0px, calc(100svh - var(--h, 100svh))); transform-origin: 50% 0; transform: scale(calc(1 - var(--c, 0) * .06)); }
   .anima .cena > *::before { content: ""; position: absolute; inset: 0; z-index: 9; pointer-events: none; background: #000; opacity: calc(var(--c, 0) * .55); }
-  .anima .faixa, .anima .indice, .anima .sobre, .anima .contato { position: relative; z-index: 1; }
+  .anima .ia, .anima .faixa, .anima .indice, .anima .sobre, .anima .contato { position: relative; z-index: 1; }
   /* enquanto o bloco sobe (--e de 0 a 1), peça e texto chegam em velocidades diferentes; em 1 tudo está no lugar */
   .anima .proj__pecas { translate: 0 calc((1 - var(--e, 1)) * 10svh); }
   .anima .proj__texto > :not(h2) { translate: 0 calc((1 - var(--e, 1)) * 4svh); }  /* nunca no bloco de texto nem no h2: mover qualquer um deles prenderia o link esticado do título dentro dele */
@@ -564,7 +584,7 @@ h1 em, h2 em { font-style: normal; font-weight: 300; font-stretch: 125%; text-tr
   background: radial-gradient(closest-side, color-mix(in srgb, var(--facho, #fff) var(--forca, 8%), transparent), transparent); }
 .facho.on { opacity: 1; }
 .proj--cor, .proj--meia { --forca: 18%; } .proj--trio { --facho: var(--cor); --forca: 26%; }
-.indice, .contato, .proximo { position: relative; isolation: isolate; overflow: clip; }
+.ia, .indice, .contato, .proximo { position: relative; isolation: isolate; overflow: clip; }
 .lt { display: inline-block; transition: font-weight .3s ease-out; }
 .abre__corte [data-corte-txt] { display: inline-block; }
 /* o fio */
@@ -603,7 +623,7 @@ h1 em, h2 em { font-style: normal; font-weight: 300; font-stretch: 125%; text-tr
   .abre:hover .abre__filme, .proj--cine:hover .proj__fundo > *, .proj--meia:hover .proj__peca--0 { scale: 1.035; translate: calc(var(--mx, 0) * -1.3%) calc(var(--my, 0) * -1.3%); }
   .sobre__foto:hover img { scale: 1.05; translate: calc(var(--mx, 0) * -1.8%) calc(var(--my, 0) * -1.8%); }
   .filme__icone { transition: transform var(--t-comp) var(--sai), translate .7s var(--sai); }
-  .filme__play:hover .filme__icone { translate: calc(var(--mx, 0) * 1.75rem) calc(var(--my, 0) * 1.25rem); }
+  .filme__play:hover .filme__icone { translate: calc(var(--mx, 0) * 1.75rem) calc(var(--my, 0) * 1.25rem); } .ia .filme__play:hover .filme__icone { translate: none; }
   /* Roku, Starbucks, Giraffas: a peça sob o mouse vem à frente (.foco vem do script, porque o link cobre o bloco) */
   .proj__peca.foco { scale: 1.025; position: relative; z-index: 1; }
   .proj__pecas:has(.foco) .proj__peca:not(.foco) { opacity: .55; }

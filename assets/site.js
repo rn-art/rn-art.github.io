@@ -262,7 +262,7 @@ if (!reduz && matchMedia('(hover: hover) and (pointer: fine)').matches) {
   let x = 0, y = 0, tx = 0, ty = 0, rodando = false, dentro = false, palco = null, host = null, foco = null, titulo = null
 
   // título sob o mouse: cada letra ganha uma caixa com a largura que já tinha, então ela afina sem empurrar a vizinha
-  const titulos = $$('.abre h1, .case-topo h1, .proj h2, .indice h2, .sobre__lema, .contato h2').map(el => ({ el }))
+  const titulos = $$('.abre h1, .case-topo h1, .proj h2, .ia h2, .indice h2, .sobre__lema, .contato h2').map(el => ({ el }))
   const separa = t => {
     const fs = parseFloat(getComputedStyle(t.el).fontSize), nome = t.el.textContent.trim().replace(/\s+/g, ' '), palavras = $$('.pl > span', t.el).filter(p => !p.closest('em'))
     const medidas = palavras.map(p => {
@@ -301,7 +301,7 @@ if (!reduz && matchMedia('(hover: hover) and (pointer: fine)').matches) {
     mira.classList.toggle('on', !!r)
     mira.classList.toggle('vira', tx > innerWidth - 190)
     // luz do projetor: um elemento só, que muda de sala com o mouse
-    const p = el?.closest('.proj:not(.proj--cine), .indice, .contato, .proximo') || null
+    const p = el?.closest('.proj:not(.proj--cine), .ia, .indice, .contato, .proximo') || null
     if (p !== palco) { palco = p; facho.classList.remove('on'); if (p) { p.prepend(facho); facho.offsetWidth; facho.classList.add('on') } }
     // posição do mouse dentro do alvo (-1 a 1)
     const h = el?.closest('.indice__itens a, .amplia, .filme__play, .proximo, .sobre__foto, .proj, .abre') || null

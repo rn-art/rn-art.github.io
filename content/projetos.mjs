@@ -61,6 +61,14 @@ export const selecao = [
 ]
 
 // Índice: estes sobem para logo depois do case indicado. O resto segue a ordem de `destaques` e `arquivo`.
+// Seção "Feito com IA" da home: filmes cuja imagem foi criada com IA. Mídia em media/ia/ (id.mp4, id-poster.jpg, id-loop.mp4).
+export const ia = [
+  { id: 'embracon-cachorro', cliente: 'Consórcio Embracon', titulo: 'O cachorro e a chave',
+    nota: 'Um cachorro leva ao dono a chave da casa alugada. O celular avisa que ele foi contemplado, a chave brilha e a casa em preto e branco ganha cor.' },
+  { id: 'cvw-pug', cliente: 'Consórcio Volkswagen', titulo: 'Sem susto', nota: 'Um pug vampiro ao volante e um fantasma no retrovisor, para o Halloween.' },
+  { id: 'audi-robo', cliente: 'Consórcio Audi', titulo: 'Prepare-se', nota: 'Um Audi cruza a cidade na chuva e se transforma em robô. Convite para as concessionárias.' },
+]
+
 export const sobem = { depoisDe: 'starbucks-dc', slugs: ['embracon-sonhar', 'sata', 'jsl', 'marba', 'decathlon', 'embracon-cafu', 'embracon-melhor-lance', 'tele-sena-larissa', 'tele-sena-zeca', 'banco-daycoval'] }
 
 // Abertura da home: cortes no movimento. Tempos batem com hero() em _producao/media.py.
@@ -179,7 +187,7 @@ export const destaques = [
     slug: 'starbucks-dc',
     cliente: 'Starbucks × DC',
     titulo: 'Um café para cada herói',
-    formato: 'Produto · Key visual',
+    formato: 'Produto · Key visual · IA',
     cor: '#0f3b2c', tinta: '#f3eee2',
     cena: 'padrao',
     capa: 'trio.webp',
@@ -252,7 +260,7 @@ export const destaques = [
     ],
     ficha: [['Agência', 'Tridente.ag'], ['Cliente', 'Tele Sena'], ['Direção de criação', 'Hercules Torres'], ['Direção de arte', 'Renan Nunes'], ['Redação', 'Marcelo Saravá']],
   },
-  { slug: 'decathlon', capaTexto: true, capaLimpa: 'capa-limpa.webp', cliente: 'Decathlon', titulo: 'Adote um esporte', formato: 'Key visual · Kit', cor: '#0082c3', tinta: '#fff', cena: 'reveal', capa: 'kv-a.webp',
+  { slug: 'decathlon', capaTexto: true, capaLimpa: 'capa-limpa.webp', cliente: 'Decathlon', titulo: 'Adote um esporte', formato: 'Key visual · Kit · IA', cor: '#0082c3', tinta: '#fff', cena: 'reveal', capa: 'kv-a.webp',
     frase: 'Quando você adota um esporte, ganha um amigo.',
     cenaImgs: ['kv2-01-corrida.webp', 'kv2-03-skate.webp', 'kv2-07-adocao.webp', 'kv2-10-surfe.webp'],
     ideia: 'Quando você adota um esporte, ganha um amigo. A Decathlon tratou a modalidade como um bicho de estimação: bola e óculos de natação viram companheiros, com kit de adoção e tudo.',
@@ -589,7 +597,7 @@ export const arquivo = [
       { t: 'grid', cols: 3, items: ['mercure.webp', 'book-rio.webp', 'rollup.webp'], legenda: 'Folder Mercure, book do Rio de Janeiro e roll-ups da campanha.' },
     ],
     ficha: [['Agência', 'FOR IN'], ['Cliente', 'AccorHotels'], ['Direção de arte', 'Renan Nunes'], ['Redação', 'Alexandre Freire']] },
-  { slug: 'monopoly', cliente: 'Hasbro', titulo: 'Monopoly: a história começa aqui', formato: 'Live marketing · Shopping', cor: '#c8102e', capa: '6.webp',
+  { slug: 'monopoly', cliente: 'Hasbro', titulo: 'Monopoly: a história começa aqui', formato: 'Live marketing · Shopping · IA', cor: '#c8102e', capa: '6.webp',
     ideia: 'Uma experiência em shoppings de São Paulo que conta a história do jogo de tabuleiro mais famoso do mundo, sala por sala.',
     execucao: 'Os shoppings viraram cenários interativos que percorrem a trajetória do jogo. Acompanhei a cenografia e as estruturas 3D até a montagem no local.',
     papel: 'Direção de arte, da concepção à montagem.',
